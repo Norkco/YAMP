@@ -1,0 +1,13 @@
+int main() {
+    int a, b;
+    a = b + (2 - 1);
+    do {
+            a = b + 2;
+            do
+            {
+            b = b - 2;
+            } while (a > 0);
+            b = b - 1;
+        } while (b != 0);
+    return a;
+}

@@ -1,0 +1,208 @@
+LEX ANALYSIS
+Token: KEYWORD    | Text: int          | Line: 1 | Position: 1
+Token: IDENTIFIER | Text: main         | Line: 1 | Position: 5
+Token: OPERATOR   | Text: (            | Line: 1 | Position: 9
+Token: OPERATOR   | Text: )            | Line: 1 | Position: 10
+Token: OPERATOR   | Text: {            | Line: 1 | Position: 12
+Token: KEYWORD    | Text: int          | Line: 2 | Position: 5
+Token: IDENTIFIER | Text: a            | Line: 2 | Position: 9
+Token: OPERATOR   | Text: ,            | Line: 2 | Position: 10
+Token: IDENTIFIER | Text: b            | Line: 2 | Position: 12
+Token: OPERATOR   | Text: ;            | Line: 2 | Position: 13
+Token: IDENTIFIER | Text: a            | Line: 3 | Position: 5
+Token: OPERATOR   | Text: =            | Line: 3 | Position: 7
+Token: IDENTIFIER | Text: b            | Line: 3 | Position: 9
+Token: OPERATOR   | Text: +            | Line: 3 | Position: 11
+Token: OPERATOR   | Text: (            | Line: 3 | Position: 13
+Token: CONSTANT   | Text: 2            | Line: 3 | Position: 14
+Token: OPERATOR   | Text: -            | Line: 3 | Position: 16
+Token: CONSTANT   | Text: 1            | Line: 3 | Position: 18
+Token: OPERATOR   | Text: )            | Line: 3 | Position: 19
+Token: OPERATOR   | Text: ;            | Line: 3 | Position: 20
+Token: KEYWORD    | Text: do           | Line: 4 | Position: 5
+Token: OPERATOR   | Text: {            | Line: 4 | Position: 8
+Token: IDENTIFIER | Text: a            | Line: 5 | Position: 13
+Token: OPERATOR   | Text: =            | Line: 5 | Position: 15
+Token: IDENTIFIER | Text: b            | Line: 5 | Position: 17
+Token: OPERATOR   | Text: +            | Line: 5 | Position: 19
+Token: CONSTANT   | Text: 2            | Line: 5 | Position: 21
+Token: OPERATOR   | Text: ;            | Line: 5 | Position: 22
+Token: KEYWORD    | Text: do           | Line: 6 | Position: 13
+Token: OPERATOR   | Text: {            | Line: 7 | Position: 13
+Token: IDENTIFIER | Text: b            | Line: 8 | Position: 13
+Token: OPERATOR   | Text: =            | Line: 8 | Position: 15
+Token: IDENTIFIER | Text: b            | Line: 8 | Position: 17
+Token: OPERATOR   | Text: -            | Line: 8 | Position: 19
+Token: CONSTANT   | Text: 2            | Line: 8 | Position: 21
+Token: OPERATOR   | Text: ;            | Line: 8 | Position: 22
+Token: OPERATOR   | Text: }            | Line: 9 | Position: 13
+Token: KEYWORD    | Text: while        | Line: 9 | Position: 15
+Token: OPERATOR   | Text: (            | Line: 9 | Position: 21
+Token: IDENTIFIER | Text: a            | Line: 9 | Position: 22
+Token: OPERATOR   | Text: >            | Line: 9 | Position: 24
+Token: CONSTANT   | Text: 0            | Line: 9 | Position: 26
+Token: OPERATOR   | Text: )            | Line: 9 | Position: 27
+Token: OPERATOR   | Text: ;            | Line: 9 | Position: 28
+Token: IDENTIFIER | Text: b            | Line: 10 | Position: 13
+Token: OPERATOR   | Text: =            | Line: 10 | Position: 15
+Token: IDENTIFIER | Text: b            | Line: 10 | Position: 17
+Token: OPERATOR   | Text: -            | Line: 10 | Position: 19
+Token: CONSTANT   | Text: 1            | Line: 10 | Position: 21
+Token: OPERATOR   | Text: ;            | Line: 10 | Position: 22
+Token: OPERATOR   | Text: }            | Line: 11 | Position: 9
+Token: KEYWORD    | Text: while        | Line: 11 | Position: 11
+Token: OPERATOR   | Text: (            | Line: 11 | Position: 17
+Token: IDENTIFIER | Text: b            | Line: 11 | Position: 18
+Token: OPERATOR   | Text: !=           | Line: 11 | Position: 20
+Token: CONSTANT   | Text: 0            | Line: 11 | Position: 23
+Token: OPERATOR   | Text: )            | Line: 11 | Position: 24
+Token: OPERATOR   | Text: ;            | Line: 11 | Position: 25
+Token: KEYWORD    | Text: return       | Line: 12 | Position: 5
+Token: IDENTIFIER | Text: a            | Line: 12 | Position: 12
+Token: OPERATOR   | Text: ;            | Line: 12 | Position: 13
+Token: OPERATOR   | Text: }            | Line: 13 | Position: 1
+
+HASH TABLE
+Type | Lex| Index in table
+OPERATOR | ( | 40
+OPERATOR | ) | 41
+OPERATOR | + | 43
+OPERATOR | , | 44
+OPERATOR | - | 45
+CONSTANT | 0 | 48
+CONSTANT | 1 | 49
+CONSTANT | 2 | 50
+OPERATOR | ; | 59
+OPERATOR | = | 61
+OPERATOR | > | 62
+OPERATOR | != | 84
+IDENTIFIER | a | 97
+IDENTIFIER | b | 98
+KEYWORD | while | 117
+OPERATOR | { | 123
+OPERATOR | } | 125
+KEYWORD | return | 172
+KEYWORD | do | 211
+IDENTIFIER | main | 301
+KEYWORD | int | 431
+
+SYNTAX ANALYSIS
+Syntax error (Line: 9, Position: 28): expected assignment or do-while operator, found ';'
+Syntax error (Line: 11, Position: 25): expected assignment or do-while operator, found ';'
+
+PARSE TREE
+<Function>
+  <Begin>
+    <Type>
+      int [Line: 1, Position: 1]
+    <FunctionName>
+      main [Line: 1, Position: 5]
+    ( [Line: 1, Position: 9]
+    ) [Line: 1, Position: 10]
+    { [Line: 1, Position: 12]
+  <Descriptions>
+    <Descr>
+      <Type>
+        int [Line: 2, Position: 5]
+      <VarList>
+        a [Line: 2, Position: 9]
+        , [Line: 2, Position: 10]
+        b [Line: 2, Position: 12]
+      ; [Line: 2, Position: 13]
+  <Operators>
+    <Op>
+      a [Line: 3, Position: 5]
+      = [Line: 3, Position: 7]
+      <Expr>
+        <SimpleExpr>
+          b [Line: 3, Position: 9]
+        + [Line: 3, Position: 11]
+        <Expr>
+          <SimpleExpr>
+            ( [Line: 3, Position: 13]
+            <Expr>
+              <SimpleExpr>
+                2 [Line: 3, Position: 14]
+              - [Line: 3, Position: 16]
+              <Expr>
+                <SimpleExpr>
+                  1 [Line: 3, Position: 18]
+            ) [Line: 3, Position: 19]
+      ; [Line: 3, Position: 20]
+    <Op>
+      do [Line: 4, Position: 5]
+      { [Line: 4, Position: 8]
+      <Operators>
+        <Op>
+          a [Line: 5, Position: 13]
+          = [Line: 5, Position: 15]
+          <Expr>
+            <SimpleExpr>
+              b [Line: 5, Position: 17]
+            + [Line: 5, Position: 19]
+            <Expr>
+              <SimpleExpr>
+                2 [Line: 5, Position: 21]
+          ; [Line: 5, Position: 22]
+        <Op>
+          do [Line: 6, Position: 13]
+          { [Line: 7, Position: 13]
+          <Operators>
+            <Op>
+              b [Line: 8, Position: 13]
+              = [Line: 8, Position: 15]
+              <Expr>
+                <SimpleExpr>
+                  b [Line: 8, Position: 17]
+                - [Line: 8, Position: 19]
+                <Expr>
+                  <SimpleExpr>
+                    2 [Line: 8, Position: 21]
+              ; [Line: 8, Position: 22]
+          } [Line: 9, Position: 13]
+          while [Line: 9, Position: 15]
+          ( [Line: 9, Position: 21]
+          <Condition>
+            <Expr>
+              <SimpleExpr>
+                a [Line: 9, Position: 22]
+            <RelationOperators>
+              > [Line: 9, Position: 24]
+            <Expr>
+              <SimpleExpr>
+                0 [Line: 9, Position: 26]
+          ) [Line: 9, Position: 27]
+        <Op>
+          b [Line: 10, Position: 13]
+          = [Line: 10, Position: 15]
+          <Expr>
+            <SimpleExpr>
+              b [Line: 10, Position: 17]
+            - [Line: 10, Position: 19]
+            <Expr>
+              <SimpleExpr>
+                1 [Line: 10, Position: 21]
+          ; [Line: 10, Position: 22]
+      } [Line: 11, Position: 9]
+      while [Line: 11, Position: 11]
+      ( [Line: 11, Position: 17]
+      <Condition>
+        <Expr>
+          <SimpleExpr>
+            b [Line: 11, Position: 18]
+        <RelationOperators>
+          != [Line: 11, Position: 20]
+        <Expr>
+          <SimpleExpr>
+            0 [Line: 11, Position: 23]
+      ) [Line: 11, Position: 24]
+  <End>
+    return [Line: 12, Position: 5]
+    a [Line: 12, Position: 12]
+    ; [Line: 12, Position: 13]
+    } [Line: 13, Position: 1]
+
+SEM ANALYSIS
+
+POST NOT
+a int DECL b int DECL b 2 1 - + a = L0: b 2 + a = L1: b 2 - b = a 0 > L1 JNZ b 1 - b = b 0 != L0 JNZ a RETURN 
